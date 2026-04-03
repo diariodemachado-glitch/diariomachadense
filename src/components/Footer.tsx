@@ -17,7 +17,7 @@ const Footer = () => (
             Seções
           </h4>
           <ul className="space-y-2">
-          {[{ label: "Machado", cat: "local" }, { label: "Região", cat: "regiao" }, { label: "Minas Gerais", cat: "minas_gerais" }, { label: "Brasil", cat: "brasil" }, { label: "Mundo", cat: "mundo" }].map((s) => (
+          {[{ label: "Machado", cat: "local" }, { label: "Região", cat: "regiao" }, { label: "Minas Gerais", cat: "minas_gerais" }, { label: "Brasil", cat: "brasil" }, { label: "Mundo", cat: "mundo" }, { label: "Esporte", cat: "esporte" }].map((s) => (
             <li key={s.cat}>
               <Link
                 to={`/?categoria=${s.cat}`}

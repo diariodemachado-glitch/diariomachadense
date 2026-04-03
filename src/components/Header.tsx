@@ -9,6 +9,7 @@ const navItems = [
   { label: "Minas Gerais", href: "/?categoria=minas_gerais" },
   { label: "Brasil", href: "/?categoria=brasil" },
   { label: "Mundo", href: "/?categoria=mundo" },
+  { label: "Esporte", href: "/?categoria=esporte" },
 ];
 
 const Header = () => {
