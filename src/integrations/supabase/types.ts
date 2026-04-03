@@ -92,7 +92,13 @@ export type Database = {
     }
     Enums: {
       app_role: "admin"
-      news_category: "local" | "minas_gerais" | "brasil" | "mundo" | "regiao"
+      news_category:
+        | "local"
+        | "minas_gerais"
+        | "brasil"
+        | "mundo"
+        | "regiao"
+        | "esporte"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -221,7 +227,14 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin"],
-      news_category: ["local", "minas_gerais", "brasil", "mundo", "regiao"],
+      news_category: [
+        "local",
+        "minas_gerais",
+        "brasil",
+        "mundo",
+        "regiao",
+        "esporte",
+      ],
     },
   },
 } as const

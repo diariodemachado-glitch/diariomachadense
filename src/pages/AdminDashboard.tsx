@@ -193,6 +193,7 @@ const AdminDashboard = () => {
                     <SelectItem value="minas_gerais">Minas Gerais</SelectItem>
                     <SelectItem value="brasil">Brasil</SelectItem>
                     <SelectItem value="mundo">Mundo</SelectItem>
+                    <SelectItem value="esporte">Esporte</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
