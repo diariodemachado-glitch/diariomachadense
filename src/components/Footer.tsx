@@ -17,16 +17,16 @@ const Footer = () => (
             Seções
           </h4>
           <ul className="space-y-2">
-            {["Machado", "Minas Gerais", "Brasil", "Mundo"].map((s) => (
-              <li key={s}>
-                <Link
-                  to={`/?categoria=${s.toLowerCase().replace(" ", "_").replace("minas gerais", "minas_gerais")}`}
-                  className="text-sm text-primary-foreground/50 hover:text-primary-foreground/80 transition-colors font-body"
-                >
-                  {s}
-                </Link>
-              </li>
-            ))}
+          {[{ label: "Machado", cat: "local" }, { label: "Minas Gerais", cat: "minas_gerais" }, { label: "Brasil", cat: "brasil" }, { label: "Mundo", cat: "mundo" }].map((s) => (
+            <li key={s.cat}>
+              <Link
+                to={`/?categoria=${s.cat}`}
+                className="text-sm text-primary-foreground/50 hover:text-primary-foreground/80 transition-colors font-body"
+              >
+                {s.label}
+              </Link>
+            </li>
+          ))}
           </ul>
         </div>
         <div>
