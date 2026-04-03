@@ -10,6 +10,8 @@ import { Switch } from "@/components/ui/switch";
 import { useToast } from "@/hooks/use-toast";
 import { useAllArticles, useCreateArticle, useUpdateArticle, useDeleteArticle } from "@/hooks/useArticles";
 import { LogOut, Plus, Pencil, Trash2, Eye, EyeOff } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import BannerManager from "@/components/BannerManager";
 import type { Database } from "@/integrations/supabase/types";
 
 type ArticleRow = Database["public"]["Tables"]["articles"]["Row"];
