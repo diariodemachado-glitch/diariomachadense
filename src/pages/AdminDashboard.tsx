@@ -140,159 +140,172 @@ const AdminDashboard = () => {
       </div>
 
       <div className="container py-8">
-        {/* Actions */}
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-serif font-bold">Notícias</h2>
-          <Button onClick={() => { resetForm(); setShowForm(true); }}>
-            <Plus size={16} className="mr-1" /> Nova Notícia
-          </Button>
-        </div>
+        <Tabs defaultValue="articles">
+          <TabsList className="mb-6">
+            <TabsTrigger value="articles" className="font-body">Notícias</TabsTrigger>
+            <TabsTrigger value="banners" className="font-body">Publicidade</TabsTrigger>
+          </TabsList>
 
-        {/* Form */}
-        {showForm && (
-          <form onSubmit={handleSubmit} className="bg-card rounded-lg border border-border p-6 mb-8 space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <Label className="font-body">Título *</Label>
-                <Input
-                  value={form.title}
-                  onChange={(e) => setForm({ ...form, title: e.target.value })}
-                  required
-                  className="mt-1"
-                />
-              </div>
-              <div>
-                <Label className="font-body">Subtítulo</Label>
-                <Input
-                  value={form.subtitle}
-                  onChange={(e) => setForm({ ...form, subtitle: e.target.value })}
-                  className="mt-1"
-                />
-              </div>
-            </div>
-
-            <div>
-              <Label className="font-body">Conteúdo *</Label>
-              <Textarea
-                value={form.content}
-                onChange={(e) => setForm({ ...form, content: e.target.value })}
-                required
-                rows={8}
-                className="mt-1"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div>
-                <Label className="font-body">Categoria</Label>
-                <Select value={form.category} onValueChange={(v) => setForm({ ...form, category: v as ArticleRow["category"] })}>
-                  <SelectTrigger className="mt-1">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="local">Machado</SelectItem>
-                    <SelectItem value="regiao">Região</SelectItem>
-                    <SelectItem value="minas_gerais">Minas Gerais</SelectItem>
-                    <SelectItem value="brasil">Brasil</SelectItem>
-                    <SelectItem value="mundo">Mundo</SelectItem>
-                    <SelectItem value="esporte">Esporte</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div>
-                <Label className="font-body">Autor</Label>
-                <Input
-                  value={form.author}
-                  onChange={(e) => setForm({ ...form, author: e.target.value })}
-                  className="mt-1"
-                />
-              </div>
-              <div>
-                <Label className="font-body">URL da Imagem</Label>
-                <Input
-                  value={form.image_url}
-                  onChange={(e) => setForm({ ...form, image_url: e.target.value })}
-                  placeholder="https://..."
-                  className="mt-1"
-                />
-              </div>
-            </div>
-
-            <div className="flex items-center gap-6">
-              <div className="flex items-center gap-2">
-                <Switch checked={form.published} onCheckedChange={(v) => setForm({ ...form, published: v })} />
-                <Label className="font-body">Publicar</Label>
-              </div>
-              <div className="flex items-center gap-2">
-                <Switch checked={form.featured} onCheckedChange={(v) => setForm({ ...form, featured: v })} />
-                <Label className="font-body">Destaque</Label>
-              </div>
-            </div>
-
-            <div className="flex gap-3">
-              <Button type="submit" disabled={createArticle.isPending || updateArticle.isPending}>
-                {editing ? "Atualizar" : "Criar"} Notícia
-              </Button>
-              <Button type="button" variant="outline" onClick={resetForm}>
-                Cancelar
+          <TabsContent value="articles">
+            {/* Actions */}
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-xl font-serif font-bold">Notícias</h2>
+              <Button onClick={() => { resetForm(); setShowForm(true); }}>
+                <Plus size={16} className="mr-1" /> Nova Notícia
               </Button>
             </div>
-          </form>
-        )}
 
-        {/* List */}
-        {isLoading ? (
-          <p className="text-muted-foreground font-body">Carregando...</p>
-        ) : (
-          <div className="bg-card rounded-lg border border-border overflow-hidden">
-            <table className="w-full">
-              <thead>
-                <tr className="border-b border-border bg-muted/50">
-                  <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground font-body">Título</th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground font-body hidden md:table-cell">Categoria</th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground font-body hidden md:table-cell">Status</th>
-                  <th className="text-right px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground font-body">Ações</th>
-                </tr>
-              </thead>
-              <tbody>
-                {articles?.map((article) => (
-                  <tr key={article.id} className="border-b border-border last:border-0 hover:bg-muted/30 transition-colors">
-                    <td className="px-4 py-3">
-                      <p className="font-body font-semibold text-sm">{article.title}</p>
-                      <p className="text-xs text-muted-foreground font-body">{article.author}</p>
-                    </td>
-                    <td className="px-4 py-3 hidden md:table-cell">
-                      <span className="category-badge text-[10px]">{categoryLabels[article.category]}</span>
-                    </td>
-                    <td className="px-4 py-3 hidden md:table-cell">
-                      <span className={`inline-flex items-center gap-1 text-xs font-body ${article.published ? "text-primary" : "text-muted-foreground"}`}>
-                        {article.published ? <Eye size={14} /> : <EyeOff size={14} />}
-                        {article.published ? "Publicado" : "Rascunho"}
-                      </span>
-                    </td>
-                    <td className="px-4 py-3 text-right">
-                      <div className="flex items-center justify-end gap-1">
-                        <Button variant="ghost" size="sm" onClick={() => handleEdit(article)}>
-                          <Pencil size={14} />
-                        </Button>
-                        <Button variant="ghost" size="sm" onClick={() => handleDelete(article.id)} className="text-destructive hover:text-destructive">
-                          <Trash2 size={14} />
-                        </Button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-                {(!articles || articles.length === 0) && (
-                  <tr>
-                    <td colSpan={4} className="px-4 py-8 text-center text-muted-foreground font-body">
-                      Nenhuma notícia cadastrada.
-                    </td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-        )}
+            {/* Form */}
+            {showForm && (
+              <form onSubmit={handleSubmit} className="bg-card rounded-lg border border-border p-6 mb-8 space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <Label className="font-body">Título *</Label>
+                    <Input
+                      value={form.title}
+                      onChange={(e) => setForm({ ...form, title: e.target.value })}
+                      required
+                      className="mt-1"
+                    />
+                  </div>
+                  <div>
+                    <Label className="font-body">Subtítulo</Label>
+                    <Input
+                      value={form.subtitle}
+                      onChange={(e) => setForm({ ...form, subtitle: e.target.value })}
+                      className="mt-1"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <Label className="font-body">Conteúdo *</Label>
+                  <Textarea
+                    value={form.content}
+                    onChange={(e) => setForm({ ...form, content: e.target.value })}
+                    required
+                    rows={8}
+                    className="mt-1"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <div>
+                    <Label className="font-body">Categoria</Label>
+                    <Select value={form.category} onValueChange={(v) => setForm({ ...form, category: v as ArticleRow["category"] })}>
+                      <SelectTrigger className="mt-1">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="local">Machado</SelectItem>
+                        <SelectItem value="regiao">Região</SelectItem>
+                        <SelectItem value="minas_gerais">Minas Gerais</SelectItem>
+                        <SelectItem value="brasil">Brasil</SelectItem>
+                        <SelectItem value="mundo">Mundo</SelectItem>
+                        <SelectItem value="esporte">Esporte</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div>
+                    <Label className="font-body">Autor</Label>
+                    <Input
+                      value={form.author}
+                      onChange={(e) => setForm({ ...form, author: e.target.value })}
+                      className="mt-1"
+                    />
+                  </div>
+                  <div>
+                    <Label className="font-body">URL da Imagem</Label>
+                    <Input
+                      value={form.image_url}
+                      onChange={(e) => setForm({ ...form, image_url: e.target.value })}
+                      placeholder="https://..."
+                      className="mt-1"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-6">
+                  <div className="flex items-center gap-2">
+                    <Switch checked={form.published} onCheckedChange={(v) => setForm({ ...form, published: v })} />
+                    <Label className="font-body">Publicar</Label>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Switch checked={form.featured} onCheckedChange={(v) => setForm({ ...form, featured: v })} />
+                    <Label className="font-body">Destaque</Label>
+                  </div>
+                </div>
+
+                <div className="flex gap-3">
+                  <Button type="submit" disabled={createArticle.isPending || updateArticle.isPending}>
+                    {editing ? "Atualizar" : "Criar"} Notícia
+                  </Button>
+                  <Button type="button" variant="outline" onClick={resetForm}>
+                    Cancelar
+                  </Button>
+                </div>
+              </form>
+            )}
+
+            {/* List */}
+            {isLoading ? (
+              <p className="text-muted-foreground font-body">Carregando...</p>
+            ) : (
+              <div className="bg-card rounded-lg border border-border overflow-hidden">
+                <table className="w-full">
+                  <thead>
+                    <tr className="border-b border-border bg-muted/50">
+                      <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground font-body">Título</th>
+                      <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground font-body hidden md:table-cell">Categoria</th>
+                      <th className="text-left px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground font-body hidden md:table-cell">Status</th>
+                      <th className="text-right px-4 py-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground font-body">Ações</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {articles?.map((article) => (
+                      <tr key={article.id} className="border-b border-border last:border-0 hover:bg-muted/30 transition-colors">
+                        <td className="px-4 py-3">
+                          <p className="font-body font-semibold text-sm">{article.title}</p>
+                          <p className="text-xs text-muted-foreground font-body">{article.author}</p>
+                        </td>
+                        <td className="px-4 py-3 hidden md:table-cell">
+                          <span className="category-badge text-[10px]">{categoryLabels[article.category]}</span>
+                        </td>
+                        <td className="px-4 py-3 hidden md:table-cell">
+                          <span className={`inline-flex items-center gap-1 text-xs font-body ${article.published ? "text-primary" : "text-muted-foreground"}`}>
+                            {article.published ? <Eye size={14} /> : <EyeOff size={14} />}
+                            {article.published ? "Publicado" : "Rascunho"}
+                          </span>
+                        </td>
+                        <td className="px-4 py-3 text-right">
+                          <div className="flex items-center justify-end gap-1">
+                            <Button variant="ghost" size="sm" onClick={() => handleEdit(article)}>
+                              <Pencil size={14} />
+                            </Button>
+                            <Button variant="ghost" size="sm" onClick={() => handleDelete(article.id)} className="text-destructive hover:text-destructive">
+                              <Trash2 size={14} />
+                            </Button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                    {(!articles || articles.length === 0) && (
+                      <tr>
+                        <td colSpan={4} className="px-4 py-8 text-center text-muted-foreground font-body">
+                          Nenhuma notícia cadastrada.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </TabsContent>
+
+          <TabsContent value="banners">
+            <BannerManager />
+          </TabsContent>
+        </Tabs>
       </div>
     </div>
   );
