@@ -18,6 +18,8 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50">
+      {/* Top banner ad */}
+      <AdBanner position="top" className="bg-background py-2" />
       {/* Top bar */}
       <div className="metallic-dark py-1.5">
         <div className="container flex items-center justify-between">
