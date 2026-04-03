@@ -111,7 +111,8 @@ const AdminDashboard = () => {
   if (session === null) return null;
 
   const categoryLabels: Record<string, string> = {
-    local: "Local",
+    local: "Machado",
+    regiao: "Região",
     minas_gerais: "Minas Gerais",
     brasil: "Brasil",
     mundo: "Mundo",
