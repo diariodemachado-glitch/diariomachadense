@@ -111,7 +111,8 @@ const AdminDashboard = () => {
   if (session === null) return null;
 
   const categoryLabels: Record<string, string> = {
-    local: "Local",
+    local: "Machado",
+    regiao: "Região",
     minas_gerais: "Minas Gerais",
     brasil: "Brasil",
     mundo: "Mundo",
@@ -187,7 +188,8 @@ const AdminDashboard = () => {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="local">Local</SelectItem>
+                    <SelectItem value="local">Machado</SelectItem>
+                    <SelectItem value="regiao">Região</SelectItem>
                     <SelectItem value="minas_gerais">Minas Gerais</SelectItem>
                     <SelectItem value="brasil">Brasil</SelectItem>
                     <SelectItem value="mundo">Mundo</SelectItem>
