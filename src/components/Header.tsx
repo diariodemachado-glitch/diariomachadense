@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import AdBanner from "./AdBanner";
 
 const navItems = [
   { label: "Início", href: "/" },
