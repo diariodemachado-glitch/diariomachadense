@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Menu, X } from "lucide-react";
+import AdBanner from "./AdBanner";
 
 const navItems = [
   { label: "Início", href: "/" },
@@ -17,6 +18,8 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-50">
+      {/* Top banner ad */}
+      <AdBanner position="top" className="bg-background py-2" />
       {/* Top bar */}
       <div className="metallic-dark py-1.5">
         <div className="container flex items-center justify-between">

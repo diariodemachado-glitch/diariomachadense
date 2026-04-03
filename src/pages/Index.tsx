@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import NewsSection from "@/components/NewsSection";
 import { usePublishedArticles } from "@/hooks/useArticles";
 import { Skeleton } from "@/components/ui/skeleton";
+import AdBanner from "@/components/AdBanner";
 
 const categoryLabels: Record<string, string> = {
   local: "Machado",
@@ -64,15 +65,28 @@ const Index = () => {
     }
 
     const order = ["local", "regiao", "minas_gerais", "brasil", "mundo", "esporte"];
-    return order.map((cat) =>
-      grouped[cat] ? (
+    const sections: React.ReactNode[] = [];
+    let sectionCount = 0;
+
+    for (const cat of order) {
+      if (!grouped[cat]) continue;
+      sections.push(
         <NewsSection
           key={cat}
           title={categoryLabels[cat]}
           articles={grouped[cat]!}
         />
-      ) : null
-    );
+      );
+      sectionCount++;
+      // Insert inline ad after the 1st and 3rd sections
+      if (sectionCount === 1 || sectionCount === 3) {
+        sections.push(
+          <AdBanner key={`ad-${sectionCount}`} position="inline" className="my-8" />
+        );
+      }
+    }
+
+    return sections;
   };
 
   return (
