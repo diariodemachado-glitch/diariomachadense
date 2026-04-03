@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 const categoryLabels: Record<string, string> = {
   local: "Machado",
+  regiao: "Região",
   minas_gerais: "Minas Gerais",
   brasil: "Brasil",
   mundo: "Mundo",
