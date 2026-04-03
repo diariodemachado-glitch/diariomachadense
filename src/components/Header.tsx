@@ -4,7 +4,7 @@ import { Menu, X } from "lucide-react";
 
 const navItems = [
   { label: "Início", href: "/" },
-  { label: "Local", href: "/?categoria=local" },
+  { label: "Machado", href: "/?categoria=local" },
   { label: "Minas Gerais", href: "/?categoria=minas_gerais" },
   { label: "Brasil", href: "/?categoria=brasil" },
   { label: "Mundo", href: "/?categoria=mundo" },

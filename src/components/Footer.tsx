@@ -17,7 +17,7 @@ const Footer = () => (
             Seções
           </h4>
           <ul className="space-y-2">
-            {["Local", "Minas Gerais", "Brasil", "Mundo"].map((s) => (
+            {["Machado", "Minas Gerais", "Brasil", "Mundo"].map((s) => (
               <li key={s}>
                 <Link
                   to={`/?categoria=${s.toLowerCase().replace(" ", "_").replace("minas gerais", "minas_gerais")}`}
