@@ -6,7 +6,7 @@ import { usePublishedArticles } from "@/hooks/useArticles";
 import { Skeleton } from "@/components/ui/skeleton";
 
 const categoryLabels: Record<string, string> = {
-  local: "Notícias de Machado",
+  local: "Machado",
   minas_gerais: "Minas Gerais",
   brasil: "Brasil",
   mundo: "Mundo",
