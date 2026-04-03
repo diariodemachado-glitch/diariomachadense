@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import NewsSection from "@/components/NewsSection";
 import { usePublishedArticles } from "@/hooks/useArticles";
 import { Skeleton } from "@/components/ui/skeleton";
+import AdBanner from "@/components/AdBanner";
 
 const categoryLabels: Record<string, string> = {
   local: "Machado",
