@@ -62,7 +62,7 @@ const Index = () => {
       grouped[a.category]!.push(a);
     }
 
-    const order = ["local", "minas_gerais", "brasil", "mundo"];
+    const order = ["local", "regiao", "minas_gerais", "brasil", "mundo"];
     return order.map((cat) =>
       grouped[cat] ? (
         <NewsSection
