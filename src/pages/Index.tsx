@@ -11,6 +11,7 @@ const categoryLabels: Record<string, string> = {
   minas_gerais: "Minas Gerais",
   brasil: "Brasil",
   mundo: "Mundo",
+  esporte: "Esporte",
 };
 
 const Index = () => {
